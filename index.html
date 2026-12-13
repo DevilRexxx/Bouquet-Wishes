@@ -554,6 +554,7 @@
       <span class="brand-sub" id="hud-sub">3D Botanical Gift & Letter</span>
     </div>
     <div class="hud-actions">
+      <button class="pill-action" id="toggle-rotate-btn">Auto Rotate: ON</button>
       <button class="pill-action" id="toggle-maker-btn" style="display:none;">+ Create Your Own</button>
       <button class="pill-action" id="hide-panel-btn">Hide Panel</button>
     </div>
@@ -1424,10 +1425,18 @@
     controls.enablePan = false;
     controls.minDistance = 3.0;
     controls.maxDistance = 14.0;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.42;
+    let autoRotateEnabled = true;
+    controls.autoRotate = autoRotateEnabled;
+    controls.autoRotateSpeed = 0.55;
     controls.target.set(0, -0.22, 0);
-    controls.addEventListener('start', () => { controls.autoRotate = false; });
+
+    const toggleRotateBtn = document.getElementById('toggle-rotate-btn');
+    toggleRotateBtn.addEventListener('click', () => {
+      autoRotateEnabled = !autoRotateEnabled;
+      controls.autoRotate = autoRotateEnabled;
+      toggleRotateBtn.textContent = autoRotateEnabled ? 'Auto Rotate: ON' : 'Auto Rotate: OFF';
+      toggleRotateBtn.style.opacity = autoRotateEnabled ? '1' : '0.65';
+    });
 
     const urlParams = new URLSearchParams(window.location.search);
     const giftParam = urlParams.get('g');
