@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>তোমার জন্য · 3D Bouquet & Chithi</title>
+  <title>For You · 3D Bouquet & Letter</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hind+Siliguri:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -534,11 +534,11 @@
 
   <header class="hud-top">
     <div class="brand">
-      <span class="brand-title" id="hud-title">তোমার জন্য · For You</span>
-      <span class="brand-sub" id="hud-sub">3D Botanical Gift & Chithi</span>
+      <span class="brand-title" id="hud-title">For You</span>
+      <span class="brand-sub" id="hud-sub">3D Botanical Gift & Letter</span>
     </div>
     <div class="hud-actions">
-      <button class="pill-action" id="toggle-maker-btn" style="display:none;">+ Nijer Chithi Banaw</button>
+      <button class="pill-action" id="toggle-maker-btn" style="display:none;">+ Create Your Own</button>
       <button class="pill-action" id="hide-panel-btn">Hide Panel</button>
     </div>
   </header>
@@ -546,12 +546,12 @@
   <!-- Maker Mode Panel -->
   <aside class="maker-panel" id="maker-panel">
     <div>
-      <h1 class="panel-heading">Bouquet & Chithi Maker</h1>
-      <p class="panel-desc">Priyojoner jonno 3D flower bouquet ar chithi likhe ekta shareable link toiri koro.</p>
+      <h1 class="panel-heading">Bouquet & Letter Maker</h1>
+      <p class="panel-desc">Choose a 3D flower bouquet, write a heartfelt letter, and generate a shareable gift link.</p>
     </div>
 
     <div>
-      <label class="field-label">1. Flower / Bouquet Bache Naw</label>
+      <label class="field-label">1. Choose a Bouquet</label>
       <div class="flower-chips" id="flower-chips">
         <button class="chip-btn active" data-flower="bouquet">Mixed Bouquet</button>
         <button class="chip-btn" data-flower="rose">Velvet Rose</button>
@@ -564,27 +564,27 @@
     </div>
 
     <div>
-      <label class="field-label" for="inp-to">2. Kake Pathabe (To)</label>
-      <input class="input-field" id="inp-to" type="text" placeholder="e.g. Priyo Ananya," maxlength="48" />
+      <label class="field-label" for="inp-to">2. Recipient (To)</label>
+      <input class="input-field" id="inp-to" type="text" placeholder="e.g. My Dearest," maxlength="48" />
     </div>
 
     <div>
-      <label class="field-label" for="inp-msg">3. Tomar Chithi (Letter)</label>
+      <label class="field-label" for="inp-msg">3. Your Letter</label>
       <div class="template-row" style="margin-bottom: 8px;">
         <button class="tpl-btn" data-tpl="love">Romantic</button>
         <button class="tpl-btn" data-tpl="bday">Birthday</button>
         <button class="tpl-btn" data-tpl="thanks">Gratitude</button>
       </div>
-      <textarea class="textarea-field" id="inp-msg" placeholder="Moner kotha ekhane likho..."></textarea>
+      <textarea class="textarea-field" id="inp-msg" placeholder="Write your message from the heart..."></textarea>
     </div>
 
     <div>
-      <label class="field-label" for="inp-from">4. Tomar Naam (From)</label>
-      <input class="input-field" id="inp-from" type="text" placeholder="e.g. Iti, Tomar..." maxlength="48" />
+      <label class="field-label" for="inp-from">4. Your Name (From)</label>
+      <input class="input-field" id="inp-from" type="text" placeholder="e.g. Forever yours" maxlength="48" />
     </div>
 
     <div class="btn-row">
-      <button class="btn-primary" id="gen-link-btn">Gift Link Toiri Koro</button>
+      <button class="btn-primary" id="gen-link-btn">Create Gift Link</button>
       <button class="btn-secondary" id="preview-btn">Preview</button>
     </div>
 
@@ -600,18 +600,18 @@
     <button class="envelope-btn" id="open-letter-btn">
       <span class="wax-seal">❤</span>
       <span class="env-text">
-        <span class="env-title">একটি চিঠি তোমার জন্য</span>
-        <span class="env-sub">Tap to open your Chithi · Drag 3D bouquet</span>
+        <span class="env-title">A Letter For You</span>
+        <span class="env-sub">Tap to open · Drag 3D bouquet</span>
       </span>
     </button>
   </div>
 
-  <!-- Chithi Modal -->
+  <!-- Letter Modal -->
   <div class="letter-overlay" id="letter-overlay">
     <article class="letter-card">
       <button class="letter-close" id="close-letter-btn" aria-label="Close letter">✕</button>
       <div class="letter-tag" id="out-tag">A Bouquet For You</div>
-      <h2 class="letter-to" id="out-to">Priyo,</h2>
+      <h2 class="letter-to" id="out-to">My Dearest,</h2>
       <div class="letter-divider"></div>
       <p class="letter-body" id="out-msg"></p>
       <div class="letter-from" id="out-from"></div>
@@ -637,30 +637,30 @@
 
     const TEMPLATES = {
       love: {
-        to: 'প্রিয়,',
-        msg: 'শব্দে হয়তো সব অনুভূতি প্রকাশ করা যায় না, তাই তোমার জন্য এই ছোট্ট ফুলের তোড়া।\n\nযেভাবে এই ফুলগুলো আলোয় ফুটে ওঠে, তোমার হাসিও আমার প্রতিটা দিনকে তেমনই সুন্দর করে তোলে। ভালো থেকো সবসময়।',
-        from: 'ইতি, তোমারই একজন'
+        to: 'My Dearest,',
+        msg: 'Words often fall short of what the heart holds, so I made this little bouquet of light for you.\n\nJust as these blooms unfold, you bring warmth and quiet beauty to every single day. Always stay happy.',
+        from: 'Forever yours'
       },
       bday: {
-        to: 'শুভ জন্মদিন!',
-        msg: 'তোমার জীবনের প্রতিটি দিন যেন এই ফুলগুলোর মতোই রঙিন, সতেজ আর আনন্দে ভরা থাকে।\n\nঅনেক ভালোবাসা আর শুভকামনা রইলো।',
-        from: 'শুভেচ্ছান্তে'
+        to: 'Happy Birthday!',
+        msg: 'May every day ahead bloom as brightly and effortlessly as these flowers.\n\nWishing you endless joy, warmth, and unforgettable moments.',
+        from: 'With warmest wishes'
       },
       thanks: {
-        to: 'প্রিয় বন্ধু,',
-        msg: 'সবসময় পাশে থাকার জন্য অনেক ধন্যবাদ। তোমার উপস্থিতি আমার কঠিন সময়গুলোকেও সহজ করে দেয়।\n\nএই ছোট্ট উপহারটা শুধু তোমাকে ধন্যবাদ জানানোর জন্য।',
-        from: 'ভালোবাসা সহ'
+        to: 'Dear Friend,',
+        msg: 'Thank you for always being there and making even the hardest days feel lighter.\n\nThis small bouquet is just a little reminder of how much you are appreciated.',
+        from: 'With gratitude'
       }
     };
 
     const SPECIES_NAMES = {
-      'lily': 'Stargazer Lily · লিলি',
-      'rose': 'Velvet Rose · গোলাপ',
+      'lily': 'Stargazer Lily',
+      'rose': 'Velvet Rose',
       'spider-lily': 'Red Spider Lily',
-      'sunflower': 'Golden Sunflower · সূর্যমুখী',
+      'sunflower': 'Golden Sunflower',
       'lavender': 'English Lavender',
       'hydrangea': 'Mophead Hydrangea',
-      'bouquet': 'Mixed Bouquet · ফুলের তোড়া'
+      'bouquet': 'Mixed Bouquet'
     };
 
     // UTF-8 safe Base64 URL encoding
@@ -1272,10 +1272,10 @@
 
     function populateLetter(data) {
       document.getElementById('out-tag').textContent = SPECIES_NAMES[data.f] || 'A Bouquet For You';
-      document.getElementById('out-to').textContent = data.t || 'প্রিয়,';
+      document.getElementById('out-to').textContent = data.t || 'My Dearest,';
       document.getElementById('out-msg').textContent = data.m || TEMPLATES.love.msg;
       document.getElementById('out-from').textContent = data.fr ? `— ${data.fr}` : '';
-      document.getElementById('hud-title').textContent = data.t ? `তোমার জন্য · ${data.t.replace(/[,!]$/, '')}` : 'তোমার জন্য · For You';
+      document.getElementById('hud-title').textContent = data.t ? `For ${data.t.replace(/[,!]$/, '')}` : 'For You';
       document.getElementById('hud-sub').textContent = SPECIES_NAMES[data.f] || '3D Botanical Gift';
     }
 
@@ -1297,8 +1297,8 @@
       toggleMakerBtn.style.display = 'none';
       envelopeDock.classList.add('hidden');
       letterOverlay.classList.remove('open');
-      document.getElementById('hud-title').textContent = 'তোমার জন্য · For You';
-      document.getElementById('hud-sub').textContent = '3D Botanical Gift & Chithi';
+      document.getElementById('hud-title').textContent = 'For You';
+      document.getElementById('hud-sub').textContent = '3D Botanical Gift & Letter';
     }
 
     if (decodedGift) {
@@ -1334,7 +1334,7 @@
     function buildGiftPayload() {
       return {
         f: currentFlower,
-        t: inpTo.value.trim() || 'প্রিয়,',
+        t: inpTo.value.trim() || 'My Dearest,',
         m: inpMsg.value.trim() || TEMPLATES.love.msg,
         fr: inpFrom.value.trim() || ''
       };
